@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muslima — Video ijodkor</title>
+  <meta name="description" content="AI video, motion grafika va Reels yaratuvchi Muslimaning portfoliosi.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%236B3BF5'/><path d='M12 9l12 7-12 7z' fill='white'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top">muslima.</a>
+      <nav class="menu" id="menu" aria-label="Asosiy menyu">
+        <a href="#about">Men haqimda</a>
+        <a href="#skills">Ko‘nikmalar</a>
+        <a href="#projects">Loyihalar</a>
+        <a href="#services">Xizmatlar</a>
+        <a class="btn btn-ink btn-small" href="#contact">Bog‘lanish</a>
+      </nav>
+      <button class="burger" id="burger" type="button" aria-label="Menyu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-text">
+        <p class="badge"><i></i>Yangi loyihalarga ochiqman</p>
+        <h1>G‘oyalarni <em>jonli videolarga</em> aylantiraman</h1>
+        <p class="lead">Men Muslimaman — AI video, motion grafika va Reels yarataman. Brendingiz birinchi soniyadanoq e’tiborni tortsin.</p>
+        <div class="actions">
+          <a class="btn btn-violet" href="#projects">Loyihalarni ko‘rish</a>
+          <button class="btn btn-line" type="button" id="showreel">Showreel ko‘rish</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <span class="blob blob-orange"></span>
+        <span class="blob blob-lime"></span>
+        <div class="reel" id="reel">
+          <button class="play" type="button" id="reelPlay" aria-label="Showreelni ko‘rish"></button>
+        </div>
+        <span class="sticker s1">AI video</span>
+        <span class="sticker s2">Motion 3D</span>
+        <span class="sticker s3">Reels / Shorts</span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="AI video, motion, reels, shorts, reklama">
+      <div class="marquee-track" id="marquee" aria-hidden="true">
+        <div class="marquee-group">
+          <span>AI VIDEO</span><b class="c-lime">✦</b><span>MOTION</span><b class="c-pink">✦</b><span>REELS</span><b class="c-orange">✦</b><span>SHORTS</span><b class="c-lime">✦</b><span>REKLAMA</span><b class="c-pink">✦</b>
+        </div>
+      </div>
+    </div>
+
+    <section class="section wrap about" id="about">
+      <div class="about-text reveal">
+        <p class="tag">MEN HAQIMDA</p>
+        <h2>Har bir kadr ortida hikoya bor</h2>
+        <p class="lead">Ssenariydan tortib tayyor montajgacha o‘zim ishlayman. Maqsadim — tomoshabin oxirigacha ko‘radigan, his qiladigan va eslab qoladigan videolar yaratish.</p>
+      </div>
+      <dl class="stats reveal">
+          <div class="stat stat-lilac"><dt>Tayyor video</dt><dd>30+</dd></div>
+          <div class="stat stat-lime"><dt>Mijozlar</dt><dd>10+</dd></div>
+          <div class="stat stat-white"><dt>Yil tajriba</dt><dd>2</dd></div>
+      </dl>
+    </section>
+
+    <section class="section band-lilac" id="skills">
+      <div class="wrap">
+        <p class="tag">KO‘NIKMALAR</p>
+        <h2>Ishlatadigan vositalarim</h2>
+        <ul class="tools">
+          <li class="reveal"><i class="bg-violet">V</i><h3>Veo / Flow</h3><p>AI video generatsiya</p></li>
+          <li class="reveal"><i class="bg-pink">K</i><h3>Kling</h3><p>Personaj animatsiyasi</p></li>
+          <li class="reveal"><i class="bg-orange">C</i><h3>CapCut</h3><p>Tezkor montaj</p></li>
+          <li class="reveal"><i class="bg-ink">A</i><h3>After Effects</h3><p>Motion grafika</p></li>
+          <li class="reveal"><i class="bg-pink">C</i><h3>Canva</h3><p>Muqova va poster</p></li>
+          <li class="reveal"><i class="bg-violet">F</i><h3>Figma</h3><p>Dizayn va storyboard</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wrap" id="projects">
+      <p class="tag">LOYIHALAR</p>
+      <h2>So‘nggi ishlarim</h2>
+      <div class="projects" id="projectGrid"></div>
+      <div class="center"><button class="btn btn-ink btn-wide" type="button" id="moreBtn">Barcha ishlar →</button></div>
+    </section>
+
+    <section class="section band-ink" id="services">
+      <div class="wrap">
+        <p class="tag tag-lime">XIZMATLAR</p>
+        <h2>Sizga qanday yordam beraman</h2>
+        <div class="cards">
+          <article class="service bg-violet reveal"><span>01</span><h3>AI video</h3><p>G‘oya, ssenariy va promptlardan tayyor rolikgacha. Personajlar har kadrda bir xil.</p></article>
+          <article class="service bg-pink reveal"><span>02</span><h3>Motion grafika</h3><p>Kinetik matn, 3D ikonkalar va silliq o‘tishlar bilan tushunarli videolar.</p></article>
+          <article class="service bg-lime reveal"><span>03</span><h3>Reels montaj</h3><p>Dinamik kesimlar, subtitr va ovoz dizayni bilan vertikal videolar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Namuna fikrlar: saytni chiqarishdan oldin haqiqiy mijozlar fikriga almashtiring yoki bo‘limni o‘chiring. -->
+    <section class="section wrap" id="reviews">
+      <p class="tag">FIKRLAR</p>
+      <h2>Mijozlar nima deydi</h2>
+      <div class="cards reviews">
+        <figure class="review reveal c-violet">
+          <div class="stars">★★★★★</div>
+          <span class="sample">Namuna fikr</span>
+          <blockquote>Reklama rolikimiz juda jonli chiqdi. G‘oyadan tayyor videogacha hammasi tez va tushunarli bo‘ldi.</blockquote>
+          <figcaption><i></i><span><strong>Onlayn do‘kon egasi</strong><small>Savdo</small></span></figcaption>
+        </figure>
+        <figure class="review reveal c-pink">
+          <div class="stars">★★★★★</div>
+          <span class="sample">Namuna fikr</span>
+          <blockquote>Kurslarimiz haqida qisqa va aniq Reels tayyorlab berildi. Obunachilar ko‘proq savol yoza boshladi.</blockquote>
+          <figcaption><i></i><span><strong>O‘quv markazi rahbari</strong><small>Ta’lim</small></span></figcaption>
+        </figure>
+        <figure class="review reveal c-orange">
+          <div class="stars">★★★★★</div>
+          <span class="sample">Namuna fikr</span>
+          <blockquote>Personajlar har kadrda bir xil chiqdi, montaj va ovoz ham joyida. Yana buyurtma beraman.</blockquote>
+          <figcaption><i></i><span><strong>Bloger</strong><small>Kontent</small></span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact">
+      <div class="cta reveal">
+        <h2>Keling, birga video yaratamiz!</h2>
+        <p class="lead">G‘oyangizni yozing — qolganini birga o‘ylab topamiz.</p>
+        <div class="actions">
+          <a class="btn btn-lime" data-contact="telegram" href="#contact">Telegram</a>
+          <a class="btn btn-white" data-contact="instagram" href="#contact">Instagram</a>
+          <a class="btn btn-ink" data-contact="email" href="#contact">Email yozish</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <a class="logo" href="#top">muslima.</a>
+    <p>© 2026 Muslima. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+  <dialog class="player" id="player">
+    <button class="close" type="button" id="closePlayer" aria-label="Yopish">×</button>
+    <video id="video" controls loop playsinline></video>
+    <p id="playerNote">Video hali qo‘shilmagan.</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="sozlamalar.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

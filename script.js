@@ -1,0 +1,138 @@
+const $ = (s) => document.querySelector(s);
+
+// Ovozsiz aylanadigan ko‘rinish: faqat ekranda turganda o‘ynaydi
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const watcher = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting && !calm && !document.querySelector("#player").open) target.play().catch(() => {});
+    else target.pause();
+  });
+}, { threshold: 0.35 });
+
+// boshi: kartadagi ko‘rinish videoning nechanchi soniyasidan boshlanishi
+function preview(src, boshi) {
+  const el = document.createElement("video");
+  Object.assign(el, { muted: true, loop: true, playsInline: true, preload: "metadata", src: `${src}#t=${boshi || 1}` });
+  if (boshi) el.addEventListener("timeupdate", () => {
+    if (el.currentTime < boshi - 0.5 || el.currentTime > boshi + 8) el.currentTime = boshi;
+  });
+  el.setAttribute("aria-hidden", "true");
+  watcher.observe(el);
+  return el;
+}
+
+if (SOZLAMALAR.showreel) $("#reel").prepend(preview(SOZLAMALAR.showreel));
+
+// Loyihalar
+const grid = $("#projectGrid");
+SOZLAMALAR.loyihalar.forEach((p) => {
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "project";
+  card.innerHTML = `<span class="cover"></span><h3></h3><small></small>`;
+  card.querySelector("h3").textContent = p.nom;
+  card.querySelector("small").textContent = p.izoh;
+  const cover = card.querySelector(".cover");
+  cover.style.backgroundImage = p.muqova
+    ? `url("${p.muqova}")`
+    : `linear-gradient(145deg, var(--${p.ranglar[0]}), var(--${p.ranglar[1]}))`;
+  if (p.video && !p.muqova) cover.append(preview(p.video, p.boshi));
+  if (p.namuna) cover.insertAdjacentHTML("beforeend", '<em class="sample-video">Namuna</em>');
+  card.addEventListener("click", () => openPlayer(p.video));
+  grid.append(card);
+});
+
+// Video oynasi
+const player = $("#player");
+const video = $("#video");
+
+function openPlayer(src) {
+  video.hidden = !src;
+  $("#playerNote").hidden = Boolean(src);
+  if (src) {
+    video.src = src;
+    video.play().catch(() => {});
+  }
+  document.querySelectorAll(".cover video, .reel video").forEach((v) => v.pause());
+  player.showModal();
+}
+
+player.addEventListener("close", () => {
+  // ekrandagi ko‘rinishlarni qayta yoqamiz
+  document.querySelectorAll(".cover video, .reel video").forEach((v) => { watcher.unobserve(v); watcher.observe(v); });
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+});
+$("#closePlayer").addEventListener("click", () => player.close());
+player.addEventListener("click", (e) => { if (e.target === player) player.close(); });
+$("#showreel").addEventListener("click", () => openPlayer(SOZLAMALAR.showreel));
+$("#reelPlay").addEventListener("click", () => openPlayer(SOZLAMALAR.showreel));
+
+// "Barcha ishlar": telefonda 3 ta, kengroq ekranda 6 tadan ortig‘i yashirin
+const moreBtn = $("#moreBtn");
+const phone = matchMedia("(max-width: 760px)");
+
+function updateProjects() {
+  const all = grid.classList.contains("all");
+  const limit = phone.matches ? 3 : 6;
+  [...grid.children].forEach((card, i) => { card.hidden = !all && i >= limit; });
+  moreBtn.parentElement.hidden = all || grid.children.length <= limit;
+}
+moreBtn.addEventListener("click", () => { grid.classList.add("all"); updateProjects(); });
+phone.addEventListener("change", updateProjects);
+updateProjects();
+
+// Aloqa tugmalari
+let toastTimer;
+function toast(text) {
+  const el = $("#toast");
+  el.textContent = text;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+}
+
+document.querySelectorAll("[data-contact]").forEach((link) => {
+  const key = link.dataset.contact;
+  const value = SOZLAMALAR.aloqa[key];
+  if (value) {
+    link.href = key === "email" ? `mailto:${value}` : value;
+    if (key !== "email") { link.target = "_blank"; link.rel = "noopener"; }
+  } else {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      toast("Bu havola hali qo‘shilmagan");
+    });
+  }
+});
+
+// Telefon menyusi
+const burger = $("#burger");
+const menu = $("#menu");
+
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", open);
+}
+burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+
+// Lenta uzluksiz aylanishi uchun: guruhni ikki marta keng ekranni to‘ldiradigan qilamiz
+const track = $("#marquee");
+const group = track.firstElementChild;
+group.innerHTML += group.innerHTML;
+track.append(group.cloneNode(true));
+
+// Skroll qilganda paydo bo‘lish
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const observer = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach((e) => {
+      e.target.classList.add("visible");
+      observer.unobserve(e.target);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+}
