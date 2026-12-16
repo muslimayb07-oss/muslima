@@ -112,8 +112,8 @@ document.querySelectorAll("[data-contact]").forEach((link) => {
     });
   }
   if (value) {
-    link.href = key === "email" ? `mailto:${value}` : value;
-    if (key !== "email") { link.target = "_blank"; link.rel = "noopener"; }
+    link.href = key === "email" ? "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(value) : value;
+    link.target = "_blank"; link.rel = "noopener";
   } else {
     link.addEventListener("click", (e) => {
       e.preventDefault();
