@@ -37,8 +37,9 @@ SOZLAMALAR.loyihalar.forEach((p) => {
     ? `url("${p.muqova}")`
     : `linear-gradient(145deg, var(--${p.ranglar[0]}), var(--${p.ranglar[1]}))`;
   if (p.video && !p.muqova) cover.append(preview(p.video, p.boshi));
+  if (p.rasm) cover.classList.add("is-image");
   if (p.namuna) cover.insertAdjacentHTML("beforeend", '<em class="sample-video">Namuna</em>');
-  card.addEventListener("click", () => openPlayer(p.video));
+  card.addEventListener("click", () => (p.rasm ? openPlayer("", p.muqova, p.nom) : openPlayer(p.video)));
   grid.append(card);
 });
 
@@ -46,9 +47,14 @@ SOZLAMALAR.loyihalar.forEach((p) => {
 const player = $("#player");
 const video = $("#video");
 
-function openPlayer(src) {
+function openPlayer(src, image, title) {
+  $("#tgLink").hidden = true;
+  const img = $("#posterImg");
+  img.hidden = !image;
+  if (image) { img.removeAttribute("src"); img.src = image; img.alt = title || ""; }
+  player.classList.toggle("wide", Boolean(image));
   video.hidden = !src;
-  $("#playerNote").hidden = Boolean(src);
+  $("#playerNote").hidden = Boolean(src || image);
   if (src) {
     video.src = src;
     video.play().catch(() => {});
@@ -75,7 +81,7 @@ const phone = matchMedia("(max-width: 760px)");
 
 function updateProjects() {
   const all = grid.classList.contains("all");
-  const limit = phone.matches ? 3 : 6;
+  const limit = phone.matches ? 3 : 9;
   [...grid.children].forEach((card, i) => { card.hidden = !all && i >= limit; });
   moreBtn.parentElement.hidden = all || grid.children.length <= limit;
 }
@@ -96,6 +102,15 @@ function toast(text) {
 document.querySelectorAll("[data-contact]").forEach((link) => {
   const key = link.dataset.contact;
   const value = SOZLAMALAR.aloqa[key];
+  if (key === "telegram" && SOZLAMALAR.aloqa.telegramQR) {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      openPlayer("", SOZLAMALAR.aloqa.telegramQR, "Telegram QR kod");
+      const tg = $("#tgLink");
+      tg.href = value;
+      tg.hidden = !value;
+    });
+  }
   if (value) {
     link.href = key === "email" ? `mailto:${value}` : value;
     if (key !== "email") { link.target = "_blank"; link.rel = "noopener"; }

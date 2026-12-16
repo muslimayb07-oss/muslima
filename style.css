@@ -152,6 +152,13 @@ section[id] { scroll-margin-top: 84px; }
 .player { margin: auto; width: min(400px, 92vw); padding: 16px; border: 0; border-radius: 28px; background: var(--ink); color: var(--white); text-align: center; }
 .player::backdrop { background: rgb(23 17 46 / .75); }
 .player video { display: block; width: 100%; max-height: 75vh; border-radius: 16px; background: #000; }
+.cover.is-image { background-size: contain; background-repeat: no-repeat; background-color: var(--ink); }
+.cover.is-image::before, .cover.is-image::after { display: none; }
+.player.wide { width: min(640px, 92vw); }
+.player img { display: block; max-width: 100%; max-height: 78vh; margin-inline: auto; border-radius: 16px; }
+.player #tgLink { margin-top: 12px; }
+.player:has(#tgLink:not([hidden])) { width: min(400px, 92vw); }
+.player:has(#tgLink:not([hidden])) img { max-height: 62vh; }
 .player p { padding: 48px 16px; }
 .close { display: block; margin: 0 0 8px auto; color: var(--white); font-size: 28px; line-height: 1; padding: 4px 10px; }
 

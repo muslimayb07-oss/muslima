@@ -4,19 +4,19 @@ const SOZLAMALAR = {
   showreel: "media/50433-720.mp4",    // bosh sahifadagi showreel videosi
 
   aloqa: {
-    telegram: "",  // masalan: "https://t.me/foydalanuvchi_nomi"
+    telegram: "https://t.me/+998916675811",
+    telegramQR: "media/telegram-qr.png", // tugma bosilganda ko‘rinadigan QR kod
     instagram: "", // masalan: "https://instagram.com/foydalanuvchi_nomi"
-    email: ""      // masalan: "ism@example.com"
+    email: "muslimayb.07@gmail.com"
   },
 
   // Hozirgi videolar Mixkit, Pixabay va Wikimedia Commons dan olingan namunalar. O‘zingiznikini qo‘yganda "namuna: true" ni o‘chiring.
   // muqova: rasm fayli, video: video fayli. Bo‘sh qolsa gradient ko‘rinadi.
   loyihalar: [
-    { nom: "Do‘stlar sayri", izoh: "AI video • Pixar uslubi", muqova: "", video: "media/285840-720.mp4", namuna: true, ranglar: ["violet", "pink"] },
-    { nom: "Atir reklamasi", izoh: "Reklama roligi", muqova: "", video: "media/257927-720.mp4", namuna: true, ranglar: ["orange", "pink"] },
-    { nom: "Raqamli qiyofa", izoh: "Motion grafika", muqova: "", video: "media/159949-small.mp4", namuna: true, ranglar: ["ink", "violet"] },
-    { nom: "Modniy mushuk", izoh: "3D animatsiya", muqova: "", video: "media/335327-720.mp4", namuna: true, ranglar: ["pink", "orange"] },
-    { nom: "Sayohat lavhasi", izoh: "Montaj", muqova: "", video: "media/51500-720.mp4", namuna: true, ranglar: ["violet", "ink"] },
-    { nom: "Cho‘qqi sari", izoh: "Motivatsion Shorts", muqova: "", video: "media/329841-small.mp4", namuna: true, ranglar: ["orange", "violet"] }
+    { nom: "Multik", izoh: "", muqova: "", video: "media/multik.mp4", ranglar: ["violet", "pink"] },
+    { nom: "Reklama roligi", izoh: "", muqova: "", video: "media/reklama.mp4", ranglar: ["orange", "pink"] },
+    { nom: "Motion video", izoh: "", muqova: "", video: "media/motion.mp4", ranglar: ["ink", "violet"] },
+    { nom: "Rasmlarni jonlashtirish", izoh: "", muqova: "", video: "media/jonlashtirish.mp4", ranglar: ["orange", "violet"] },
+    { nom: "Poster", izoh: "", muqova: "media/poster.jpg", rasm: true, video: "", ranglar: ["pink", "violet"] }
   ]
 };
