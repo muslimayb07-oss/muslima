@@ -51,6 +51,7 @@ function openPlayer(src, image, title) {
   $("#tgLink").hidden = true;
   const img = $("#posterImg");
   img.hidden = !image;
+  img.classList.toggle("qr", title === "Telegram QR kod");
   if (image) { img.removeAttribute("src"); img.src = image; img.alt = title || ""; }
   player.classList.toggle("wide", Boolean(image));
   video.hidden = !src;
@@ -111,6 +112,7 @@ document.querySelectorAll("[data-contact]").forEach((link) => {
       tg.hidden = !value;
     });
   }
+  if (!value) link.hidden = true;
   if (value) {
     link.href = key === "email" ? "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(value) : value;
     link.target = "_blank"; link.rel = "noopener";
@@ -120,6 +122,44 @@ document.querySelectorAll("[data-contact]").forEach((link) => {
       toast("Bu havola hali qo‘shilmagan");
     });
   }
+});
+
+// Tayyor xabar namunasi
+const msg = $("#msg");
+const chips = $("#chips");
+const xizmatlar = SOZLAMALAR.xabar.xizmatlar;
+const shablon = (x) =>
+  `Assalomu alaykum, Muslima! Men [ismingiz]. Saytingizdagi ishlaringiz menga juda yoqdi. ${x} bo‘yicha buyurtma bermoqchiman. Muddat va narxi haqida ma’lumot bera olasizmi?`;
+
+xizmatlar.forEach((x, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = x;
+  b.setAttribute("aria-pressed", i === 0);
+  b.addEventListener("click", () => {
+    chips.querySelectorAll("button").forEach((c) => c.setAttribute("aria-pressed", c === b));
+    msg.value = shablon(x);
+  });
+  chips.append(b);
+});
+msg.value = shablon(xizmatlar[0]);
+
+function tayyorMi() {
+  if (/\[[^\]]*\]/.test(msg.value)) { toast("Avval [ismingiz] o‘rniga ismingizni yozing"); msg.focus(); return false; }
+  return Boolean(msg.value.trim());
+}
+
+$("#sendTg").addEventListener("click", async () => {
+  if (!tayyorMi()) return;
+  try { await navigator.clipboard.writeText(msg.value); toast("Xabar nusxalandi. Telegramda joylashtiring"); }
+  catch { msg.select(); toast("Xabarni nusxalab, Telegramda joylashtiring"); }
+  window.open(SOZLAMALAR.aloqa.telegram, "_blank", "noopener");
+});
+
+$("#sendMail").addEventListener("click", () => {
+  if (!tayyorMi()) return;
+  const q = "&su=" + encodeURIComponent(SOZLAMALAR.xabar.mavzu) + "&body=" + encodeURIComponent(msg.value);
+  window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(SOZLAMALAR.aloqa.email) + q, "_blank", "noopener");
 });
 
 // Telefon menyusi

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://muslimayb07-oss.github.io/muslima/sitemap.xml
